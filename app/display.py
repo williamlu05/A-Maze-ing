@@ -3,8 +3,11 @@ from mazegen.helper import DIRS
 from typing import Any
 from mazegen import MazeGenerator
 
+style = dict[str, Any]
+
 
 def build_canvas(g: MazeGenerator, show_sol: bool) -> list[list[str]]:
+    '''Convert the maze grid into a canvas of tile names'''
     canv = [["wall"] * (2 * g.width + 1) for _ in range(2 * g.height + 1)]
     for y in range(g.height):
         for x in range(g.width):
@@ -24,6 +27,7 @@ def build_canvas(g: MazeGenerator, show_sol: bool) -> list[list[str]]:
 
 def draw_sol(canvas: list[list[str]],
              cells: list[tuple[int, int]]) -> None:
+    '''Modify the canvas with de solution'''
     y0, x0 = cells[0]
     canvas[2*y0 + 1][2*x0 + 1] = "solution"
     for (xa, ya), (xb, yb) in zip(cells, cells[1:]):
@@ -31,17 +35,15 @@ def draw_sol(canvas: list[list[str]],
         canvas[2*yb + 1][2*xb + 1] = "solution"
 
 
-style = dict[str, Any]
-
-
 def tile(kind: str, colors: dict[str, style]) -> str:
+    '''Build the ANSI-coloured string of one canvas tile'''
     s = colors[kind]
     return f"\033[{s['color']}m{s['symbol']}\033[0m"
 
 
 def render(g: MazeGenerator, show_sol: bool = True, choice: int = None,
            canvas: list[list[str]] = None) -> str:
-    colors: dict[str, Any] = {}
+    '''Creates a coloured string ready to be printed'''
     colors = {
         "wall": {"symbol": "██", "color": 0},
         "p42": {"symbol": "▒▒", "color": 0},
@@ -52,14 +54,11 @@ def render(g: MazeGenerator, show_sol: bool = True, choice: int = None,
     }
     if choice == 1:
         colors["wall"]["color"] = 0
-        # colors["wall"]["color"] = 0
     elif choice == 2:
         colors["wall"]["color"] = 94
-        # colors["wall"]["color"] = 94
         colors["solution"]["color"] = 97
     elif choice == 3:
         colors["wall"]["color"] = 95
-        # colors["wall"]["color"] = 95
         colors["solution"]["color"] = 93
     elif choice == 4:
         colors["wall"]["color"] = 32
@@ -74,9 +73,10 @@ def render(g: MazeGenerator, show_sol: bool = True, choice: int = None,
                      for row in canvas)
 
 
-# ANIMACION
+# ANIMATION
 def animate_solution(g: MazeGenerator, choice: int = None,
-                     delay: float = 0.03) -> None:
+                     delay: float = 0.005) -> None:
+    '''Animates the solution step by step on screen'''
     canvas = build_canvas(g, False)
     print("\033[H\033[2J", end="")
     print("\033[H" + render(g, False, choice, canvas), flush=True)

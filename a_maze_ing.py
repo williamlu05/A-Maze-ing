@@ -21,6 +21,7 @@ OPTIONS = [
 
 
 def pending_action(message: str) -> None:
+    '''Erase and prints the next action on screen'''
     print("\033[H\033[2J\033[3J", end="", flush=True)
     print(f"\n{message}\n")
     sleep(1)
@@ -52,6 +53,7 @@ def create_new_maze(config: Configuration,
 
 
 if __name__ == "__main__":
+    '''Main function. The program works here'''
     if len(sys.argv) != 2:
         print("Usage: python3 a_maze_ing.py <config_file>", file=sys.stderr)
         sys.exit(1)
@@ -72,7 +74,6 @@ if __name__ == "__main__":
         animate_solution(new_maze, color_choice)
         while True:
             print(render(new_maze, show_sol, color_choice))
-            # animate_solution(new_maze, COLORS)
             print("=== A-Maze-ing ===")
             for number, option in enumerate(OPTIONS):
                 print(f"{number + 1}. {option}")
@@ -105,7 +106,7 @@ if __name__ == "__main__":
                 case "5":
                     colour = input("What colour would you like? "
                                    "\n1- White\n2- Blue\n3- Purple"
-                                   "\n4- Simple Emojis\n")
+                                   "\n4- Green\n")
                     pending_action("Choose colour")
                     match colour:
                         case "1":
