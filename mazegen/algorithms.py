@@ -12,11 +12,9 @@ def dfs(g: MazeGenerator) -> Iterator[None]:
     dead_end = False
     while stack:
         x, y = stack[-1]
-        # mira los vecinos pisables y se queda con los que no hay en seen
         options = [(dir, nx, ny) for dir, nx, ny in g.free_neighbors(x, y)
                    if (nx, ny) not in seen]
         if not options:
-            # Modo not perfect
             if dead_end and not g.perfect:
                 walled = [(d, ox, oy) for d, ox, oy in g.free_neighbors(x, y)
                           if g.grid[y][x] & d]

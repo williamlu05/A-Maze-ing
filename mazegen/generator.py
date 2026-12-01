@@ -75,10 +75,6 @@ class MazeGenerator:
         return (0 <= x < self.width and 0 <= y < self.height
                 and (x, y) not in self.blocked)
 
-    # Abre el muro que le dices y su opuesto
-    # NOT: ~ invierte los bits
-    # AND: & da 1 en una posicion solo si ambos numeros son 1
-    # OR: | da 1 en una posicion si al menos uno es 1
     def open_wall(self, x: int, y: int, dir: int) -> None:
         '''Open a wall and the opposite wall of the neighbouring cell'''
         dx, dy, opp = DIRS[dir]
