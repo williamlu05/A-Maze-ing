@@ -21,6 +21,24 @@ PATTERN_43 = (
 )
 
 
+PATTERN_AA = (
+    "..111..",
+    "..1.1..",
+    "..111..",
+    "..1.1..",
+    "..1.1..",
+)
+
+
+PATTERN_WW = (
+    ".1...1.",
+    ".1...1.",
+    ".1.1.1.",
+    ".1.1.1.",
+    "..1.1..",
+)
+
+
 class MazeGenerationError(Exception):
     def __init__(self, message: str) -> None:
         super().__init__(message)

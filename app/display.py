@@ -41,10 +41,10 @@ def tile(kind: str, colors: dict[str, style]) -> str:
     return f"\033[{s['color']}m{s['symbol']}\033[0m"
 
 
-def render(g: MazeGenerator, show_sol: bool = True, choice: int = None,
-           canvas: list[list[str]] = None) -> str:
+def render(g: MazeGenerator, show_sol: bool = True, choice: int = 1,
+           canvas: list[list[str]] | None = None) -> str:
     '''Creates a coloured string ready to be printed'''
-    colors = {
+    colors: dict[str, dict[str, Any]] = {
         "wall": {"symbol": "██", "color": 0},
         "p42": {"symbol": "▒▒", "color": 0},
         "floor": {"symbol": "  ", "color": 0},
@@ -74,7 +74,7 @@ def render(g: MazeGenerator, show_sol: bool = True, choice: int = None,
 
 
 # ANIMATION
-def animate_solution(g: MazeGenerator, choice: int = None,
+def animate_solution(g: MazeGenerator, choice: int = 1,
                      delay: float = 0.005) -> None:
     '''Animates the solution step by step on screen'''
     canvas = build_canvas(g, False)

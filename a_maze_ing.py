@@ -4,9 +4,9 @@ from app import ConfigError, Configuration, parse_configuration
 from app import output, OutputError
 from app.display import render, animate_solution
 from mazegen import MazeGenerator, MazeGenerationError
-from mazegen.helper import PATTERN_42, PATTERN_43
+from mazegen.helper import PATTERN_42, PATTERN_43, PATTERN_AA, PATTERN_WW
 
-PATTERNS = {42: PATTERN_42, 43: PATTERN_43}
+PATTERNS = {42: PATTERN_42, 43: PATTERN_43, 11: PATTERN_AA, 22: PATTERN_WW}
 
 OPTIONS = [
     "Re-generate a new maze",
@@ -69,7 +69,7 @@ if __name__ == "__main__":
         maze = create_new_maze(config)
         new_maze = maze
         show_sol = True
-        color_choice: int = None
+        color_choice: int = 1
         pattern_number = 42
         animate_solution(new_maze, color_choice)
         while True:
@@ -88,14 +88,20 @@ if __name__ == "__main__":
                     animate_solution(new_maze, color_choice)
                 case "2":
                     show_sol = not show_sol
-                    pending_action(f"{"Show" if show_sol else "Hid"}"
-                                   "ing solution path")
+                    if show_sol:
+                        pending_action("showing path")
+                    elif not show_sol:
+                        pending_action("erasing path")
                 case "3":
                     show_sol = True
                     animate_solution(new_maze, color_choice)
                 case "4":
                     if pattern_number == 42:
                         pattern_number = 43
+                    elif pattern_number == 43:
+                        pattern_number = 11
+                    elif pattern_number == 11:
+                        pattern_number = 22
                     else:
                         pattern_number = 42
                     pending_action("Changing pattern number...")

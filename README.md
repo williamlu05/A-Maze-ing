@@ -24,7 +24,7 @@ Clone the repository and set up a virtual environment:
 
 ```bash
 git clone <repository_url>
-cd A-maze-in
+cd A-maze-ing
 python3 -m venv .venv
 source .venv/bin/activate
 ```
@@ -93,7 +93,7 @@ SEED=12345
 
 ## Maze Generation & Pathfinding Algorithms
 
-### Generation Algorithm: Randomized Depth-First Search (Recursive Backtracker)
+### Generation Algorithm: Randomized Depth-First Search
 The maze grid is initialized with all four walls closed on every cell (`15` / `0xF`, represented via bitwise flags: `N=1`, `E=2`, `S=4`, `W=8`). Before carving begins, the central `"42"` pattern cells (for grids at least $9 \times 7$) are marked as blocked so they remain completely closed (`0xF`).
 
 An iterative **Randomized Depth-First Search (DFS)** starts from `ENTRY` using a dedicated `random.Random(seed)` instance:
@@ -102,7 +102,7 @@ An iterative **Randomized Depth-First Search (DFS)** starts from `ENTRY` using a
 - When `PERFECT=False`, encountering a dead-end triggers an extra wall-opening pass against adjacent free cells, creating cycles/loops so multiple routes exist between points.
 
 ### Why We Chose This Algorithm
-- **Simplicity & Determinism:** Iterative DFS avoids Python recursion-depth limits on large grids while guaranteeing 100% connectivity of all non-blocked cells in $O(W \times H)$ time.
+- **Simplicity & Determinism:** Iterative DFS avoids Python recursion-depth limits on large grids while guaranteeing 100% connectivity of all non-blocked cells.
 - **Natural Corridors & Pattern Preservation:** Marking the `"42"` cells as pre-blocked allows DFS to naturally carve around the emblem without breaking connectivity or requiring post-processing repairs.
 - **Easy Extension to Imperfect Mazes:** Detecting backtracking points (`dead_end`) makes it straightforward to selectively open extra walls when `PERFECT=False` without creating large open areas.
 
@@ -113,7 +113,7 @@ To compute the shortest valid path from `ENTRY` to `EXIT`, `mazegen` implements 
 
 ## Reusable Code (`mazegen` Package)
 
-All core maze generation and solving logic is decoupled from CLI parsing and terminal rendering inside the standalone `mazegen` package (`mazegen/generator.py`, `mazegen/algorithms.py`, `mazegen/helper.py`). It can be built into a `.whl` / `.tar.gz` distribution and installed via `pip`.
+All core maze generation and solving logic is inside the standalone `mazegen` package (`mazegen/generator.py`, `mazegen/algorithms.py`, `mazegen/helper.py`). It can be built into a `.whl` / `.tar.gz` distribution and installed via `pip`.
 
 ### Building & Installing the Package
 ```bash
@@ -132,8 +132,8 @@ maze = MazeGenerator(
     entry_pos=(0, 0),
     exit_pos=(19, 14),
     perfect=True,
-    seed=42,            # Optional: omit for a random seed
-    algorithm="dfs"     # Optional: defaults to "dfs"
+    seed=42,
+    algorithm="dfs"
 )
 
 # 2. Generate the maze and compute the shortest path
@@ -155,14 +155,13 @@ print(f"Path length: {len(solution)} steps -> {solution[:5]}...")
 ## Team & Project Management
 
 ### Roles & Responsibilities
-- **`<login1>`**: *<Placeholder: e.g., Core `mazegen` package architecture, DFS generation algorithm, A\* solver, and packaging>*
-- **`<login2>`**: *<Placeholder: e.g., Configuration parser, error handling, hexadecimal output writer, and ANSI terminal renderer/animations>*
+- **`wlu-bjor `**: Config parser, determine solution and output, solution algorithm, error handling, main function
+- **`antgarci`**: maze display and animation, maze algorithm (dfs), maze generator, error handling, Makefile, docstrings, README
 
 ### Tools Used
-- **Version Control:** Git & GitHub/GitLab
+- **Version Control:** Git & GitHub
 - **Code Quality & Typing:** `flake8`, `mypy`
 - **Packaging:** `setuptools` / `build`
-- *<Placeholder: Add any other tools used, e.g., `pytest`, `pdb`, VS Code, etc.>*
 
 ---
 
@@ -175,7 +174,4 @@ print(f"Path length: {len(solution)} steps -> {solution[:5]}...")
 - [ANSI Escape Codes Reference](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797)
 
 ### Use of AI
-*<Placeholder: Specify which AI tools were used and for which exact tasks/parts of the project—for example:>*
-- **Debugging & Edge Cases:** *<Placeholder: e.g., Used AI to review edge cases in configuration validation and coordinate bounds checking.>*
-- **Documentation:** *<Placeholder: e.g., Used AI to structure the `README.md` template and verify docstring formatting against PEP 257.>*
-- **Algorithm Review:** *<Placeholder: e.g., Used AI to discuss Manhattan heuristic optimization in A\* pathfinding; all code was written, tested, and verified manually by the team.>*
+AI was used to detect errors, avoid mistakes and to write this README. 

@@ -5,7 +5,7 @@ CONFIG = config.txt
 .PHONY: install run debug clean lint
 
 install:
-	$(PYTHON) -m pip install flake8 mypy
+	$(PYTHON) -m pip install flake8 mypy build
 
 run:
 	$(PYTHON) $(MAIN) $(CONFIG)
@@ -18,4 +18,4 @@ clean:
 
 lint:
 	flake8 .
-	mypy .
+	mypy .  --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs

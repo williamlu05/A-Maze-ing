@@ -7,7 +7,7 @@ from .helper import MazeGenerationError
 
 def validate_dim(dim: int) -> int:
     '''This function checks if the width and height params are valid'''
-    if dim <= 0:
+    if dim <= 0 or dim > 100:
         raise MazeGenerationError("Invalid dimension")
     return dim
 
