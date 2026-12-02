@@ -71,7 +71,7 @@ if __name__ == "__main__":
         maze = create_new_maze(config)
         new_maze = maze
         show_sol = True
-        color_choice: int = 1
+        color_choice = 1
         pattern_number = 42
         animate_solution(new_maze, color_choice)
         while True:
@@ -91,21 +91,17 @@ if __name__ == "__main__":
                 case "2":
                     show_sol = not show_sol
                     if show_sol:
-                        pending_action("showing path")
+                        pending_action("Showing path")
                     elif not show_sol:
-                        pending_action("erasing path")
+                        pending_action("Erasing path")
                 case "3":
                     show_sol = True
                     animate_solution(new_maze, color_choice)
                 case "4":
-                    if pattern_number == 42:
-                        pattern_number = 43
-                    elif pattern_number == 43:
-                        pattern_number = 11
-                    elif pattern_number == 11:
-                        pattern_number = 22
-                    else:
-                        pattern_number = 42
+                    keys = list(PATTERNS)
+                    idx = (keys.index(pattern_number) + 1) % len(keys)
+                    pattern_number = keys[idx]
+
                     pending_action("Changing pattern number...")
                     new_maze = create_new_maze(config, True,
                                                PATTERNS[pattern_number])
@@ -116,17 +112,8 @@ if __name__ == "__main__":
                                    "\n1- White\n2- Blue\n3- Purple"
                                    "\n4- Green\n")
                     pending_action("Choose colour")
-                    match colour:
-                        case "1":
-                            color_choice = 1
-                        case "2":
-                            color_choice = 2
-                        case "3":
-                            color_choice = 3
-                        case "4":
-                            color_choice = 4
-                        case _:
-                            color_choice = 1
+                    color_choice = (int(colour)
+                                    if colour in ["1", "2", "3", "4"] else 1)
                     print()
                 case "6":
                     pending_action("Returning to original maze")
