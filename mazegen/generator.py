@@ -3,6 +3,7 @@ from typing import Optional
 from collections.abc import Iterator
 from .helper import DIRS, PATTERN_42, ALGORITHMS
 from .helper import MazeGenerationError
+from time import sleep
 
 
 def validate_dim(dim: int) -> int:
@@ -98,8 +99,9 @@ class MazeGenerator:
     def pattern42(self, pattern_type: tuple) -> set[tuple[int, int]]:
         '''Gets the cells that are ocuppied by the numeric pattern'''
         if self.width < 9 or self.height < 7:
-            print("Error: the maze is too small, "
+            print("\nError: the maze is too small, "
                   " '42' pattern could not be drawn.")
+            sleep(3)
             return set()
         ox, oy = self.width // 2 - 3, (self.height - 5) // 2
 
