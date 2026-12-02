@@ -49,8 +49,8 @@ def output(maze: MazeGenerator, config: Configuration,
             entry_pos = config.get_entry()
             exit_pos = config.get_exit()
 
-            file.write(f"{entry_pos[0]},{entry_pos[1]}\t # entry (x, y)\n")
-            file.write(f"{exit_pos[0]},{exit_pos[1]}\t # exit (x, y)\n")
+            file.write(f"{entry_pos[0]},{entry_pos[1]}\n")
+            file.write(f"{exit_pos[0]},{exit_pos[1]}\n")
             solution = determine_solution(maze.get_solution())
             file.write(f"{solution}\n")
     except OSError as e:
