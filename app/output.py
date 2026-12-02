@@ -35,8 +35,8 @@ def determine_solution(solution: list[tuple[int, int]]) -> str:
 
 def output(maze: MazeGenerator, config: Configuration,
            output_file: Optional[str] = None) -> None:
-    """Write the maze to a file. It writes the hexadecimal maze the str solution
-    and the entry/exit point"""
+    """Write the maze to a file. It writes the hexadecimal maze the
+    str solution and the entry/exit point"""
     file_path = config.get_output_file() if not output_file else output_file
     try:
         with open(file_path, "w") as file:
