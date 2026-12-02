@@ -39,5 +39,6 @@ PATTERN_WW = (
 
 
 class MazeGenerationError(Exception):
+    """Raised when the maze parameters are invalid or it cannot be built"""
     def __init__(self, message: str) -> None:
         super().__init__(message)

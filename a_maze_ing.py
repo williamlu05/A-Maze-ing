@@ -30,6 +30,7 @@ def pending_action(message: str) -> None:
 def create_new_maze(config: Configuration,
                     new_seed: bool = False,
                     pattern: tuple = PATTERN_42) -> MazeGenerator:
+    """Generate a maze from the configuration and write it to the output file"""
     try:
         maze = MazeGenerator(
             config.get_width(),

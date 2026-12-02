@@ -7,6 +7,7 @@ if TYPE_CHECKING:
 
 
 def dfs(g: MazeGenerator) -> Iterator[None]:
+    """Carve a maze with a randomized depth-first search"""
     stack = [g.entry]
     seen = [g.entry]
     dead_end = False
@@ -37,6 +38,7 @@ Cell = tuple[int, int]
 
 
 def find_solution(g: MazeGenerator) -> list[Cell]:
+    """Find the shortest path from the entry to the exit using A*"""
     ex, ey = g.exit
 
     def h(cell: Cell) -> int:
