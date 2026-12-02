@@ -10,6 +10,9 @@ def dfs(g: MazeGenerator) -> Iterator[None]:
     """Carve a maze with a randomized depth-first search"""
     stack = [g.entry]
     seen = [g.entry]
+    if not g.perfect:
+        for dir, x, y in g.free_neighbors(g.entry[0], g.entry[1]):
+            g.open_wall(g.entry[0], g.entry[1], dir)
     dead_end = False
     while stack:
         x, y = stack[-1]
