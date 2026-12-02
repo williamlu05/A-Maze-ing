@@ -4,7 +4,7 @@ from app import ConfigError, Configuration, parse_configuration
 from app import output, OutputError
 from app.display import render, animate_solution
 from mazegen import MazeGenerator, MazeGenerationError
-from mazegen.helper import PATTERN_42, PATTERN_43, PATTERN_AA, PATTERN_WW
+from mazegen import PATTERN_42, PATTERN_43, PATTERN_AA, PATTERN_WW
 
 PATTERNS = {42: PATTERN_42, 43: PATTERN_43, 11: PATTERN_AA, 22: PATTERN_WW}
 

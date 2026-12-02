@@ -1,4 +1,5 @@
 from .generator import MazeGenerator
 from .helper import MazeGenerationError
-
-__all__ = ["MazeGenerator", "MazeGenerationError"]
+from .helper import PATTERN_42, PATTERN_43, PATTERN_AA, PATTERN_WW
+__all__ = ["MazeGenerator", "MazeGenerationError",
+           "PATTERN_42", "PATTERN_43", "PATTERN_AA", "PATTERN_WW"]
